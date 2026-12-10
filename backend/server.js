@@ -42,7 +42,7 @@ app.get('/api/init-db', async (req, res) => {
       ssl: { rejectUnauthorized: false },
       multipleStatements: true
     });
-    await c.query(fs.readFileSync('schema.sql', 'utf8'));
+    const sql = fs.readFileSync('schema.sql', 'utf8').replace(/\r\n/g, '\n').replace(/^--.*$/gm, ''); await c.query(sql);
     await c.end();
     res.json({ success: true, message: 'Aiven database seeded!' });
   } catch (err) {
@@ -63,7 +63,7 @@ app.get('/api/init-db', async (req, res) => {
       ssl: { rejectUnauthorized: false },
       multipleStatements: true
     });
-    await c.query(fs.readFileSync('schema.sql', 'utf8'));
+    const sql = fs.readFileSync('schema.sql', 'utf8').replace(/\r\n/g, '\n').replace(/^--.*$/gm, ''); await c.query(sql);
     await c.end();
     res.json({ success: true, message: 'Aiven database seeded!' });
   } catch (err) {
@@ -74,5 +74,6 @@ app.get('/api/init-db', async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
 
 
