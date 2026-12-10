@@ -3,20 +3,19 @@ const cors = require('cors');
 require('dotenv').config();
 const db = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const packageRoutes = require('./routes/packageRoutes');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Health check
 app.get('/', (req, res) => {
   res.json({ status: 'OK', message: 'Deco Wala API is running' });
 });
 
-// Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/packages', packageRoutes);
 
-// Fetch all decoration categories from MySQL
 app.get('/api/categories', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM categories ORDER BY category_id ASC');
