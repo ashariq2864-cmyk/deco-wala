@@ -30,7 +30,28 @@ app.get('/api/categories', async (req, res) => {
   }
 });
 
+app.get('/api/init-db', async (req, res) => {
+  try {
+    const fs = require('fs');
+    const mysql = require('mysql2/promise');
+    const c = await mysql.createConnection({
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT) || 3306,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      ssl: { rejectUnauthorized: false },
+      multipleStatements: true
+    });
+    await c.query(fs.readFileSync('schema.sql', 'utf8'));
+    await c.end();
+    res.json({ success: true, message: 'Aiven database seeded!' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
