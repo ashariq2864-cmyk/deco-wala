@@ -125,7 +125,7 @@ export default function HomePage() {
                       <span className="text-xs text-slate-500">Starting at</span>
                       <p className="text-xl font-extrabold">₹{Number(pkg.base_price).toLocaleString('en-IN')}</p>
                     </div>
-                    <Link href={`/book/${pkg.package_id}`} className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-600">Book Now</Link>
+                    <div className="flex gap-2"><Link href={`/package/${pkg.package_id}`} className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Details</Link><Link href={`/book/${pkg.package_id}`} className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-600">Book Now</Link></div>
                   </div>
                 </div>
               </div>
@@ -136,3 +136,4 @@ export default function HomePage() {
     </div>
   );
 }
+
