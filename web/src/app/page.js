@@ -62,7 +62,8 @@ export default function HomePage() {
                 <Link href="/login" className="rounded-lg bg-rose-600 px-4 py-2 text-white hover:bg-rose-700">Login / Sign Up</Link>
               </>
             )}
-          </nav>
+            <Link href="/admin" className="text-xs font-semibold text-slate-500 hover:text-slate-900">Admin</Link>
+        </nav>
         </div>
       </header>
 
@@ -136,4 +137,5 @@ export default function HomePage() {
     </div>
   );
 }
+
 

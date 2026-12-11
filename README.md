@@ -1,19 +1,19 @@
 ﻿# Deco Wala — Hyperlocal Event Decoration Marketplace
 
-Full-stack two-sided event decoration booking platform built with **Next.js**, **Node.js/Express**, and **MySQL**.
+Full-stack marketplace connecting customers with verified local event decorators.
+
+- **Live Web App (Vercel):** https://deco-wala.vercel.app
+- **Live REST API (Render):** https://deco-wala-api.onrender.com
+- **Admin Moderation Portal:** https://deco-wala.vercel.app/admin
 
 ## Tech Stack
 - **Frontend:** Next.js (App Router), React, Tailwind CSS
-- **Backend:** Node.js, Express.js, JWT Authentication (`jsonwebtoken`), `bcryptjs`
-- **Database:** MySQL (Normalized relational schema with foreign keys and SQL transactions)
+- **Backend:** Node.js, Express.js, JWT Auth, bcryptjs, Razorpay SDK
+- **Database:** MySQL (Aiven Cloud)
 
-## Key Features
-- **Role-Based Auth:** Unified Customer (`USER`) and Decorator (`VENDOR`) login & registration using JWT and bcrypt.
-- **Live Filtering Catalog:** Filter decoration packages by City (Patna, Kolkata, Kalyani), Occasion, and Max Budget (`₹`).
-- **Conflict-Checked Bookings:** Prevents double-booking a decorator on the same date and calculates a 25% advance token + 75% post-setup balance.
-- **Decorator Studio & Reviews:** Vendors manage order statuses (`CONFIRMED` -> `IN_PROGRESS` -> `COMPLETED`) and publish packages; customers rate completed setups (1–5 stars).
-
-## Local Setup
-1. **Database:** Run `backend/schema.sql` in MySQL (`deco_wala`).
-2. **Backend (`backend/`):** Configure `.env` (`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `PORT=5000`), run `npm install` and `npx nodemon server.js`.
-3. **Frontend (`web/`):** Configure `NEXT_PUBLIC_API_URL=http://localhost:5000/api` in `.env.local`, run `npm install` and `npm run dev`.
+## Core Modules
+1. **Multi-Role Auth:** Customer, Vendor (Decorator), and Admin portals.
+2. **Discovery & Packages:** City, occasion category, and budget filtering with verified reviews.
+3. **25% Advance Checkout:** Razorpay order creation, HMAC-SHA256 signature verification, and double-booking prevention.
+4. **Decorator Studio (/vendor):** Package publishing and booking lifecycle tracking (CONFIRMED -> IN_PROGRESS -> COMPLETED).
+5. **Admin Portal (/admin):** Marketplace KPIs, decorator badge verification, and listing moderation.
